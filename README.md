@@ -145,4 +145,39 @@ python main.py
 
 ---
 
+## Overfitting Prevention
+
+### Required Tests
+- Train/test accuracy gap < 10%
+- Cross-validation variance < 5%
+- Learning curve convergence analysis
+- Feature importance stability across folds
+
+### Key Checks
+```python
+# Train/test gap check
+train_acc = (model.predict(X_train) == y_train).mean()
+test_acc = (model.predict(X_test) == y_test).mean()
+gap = train_acc - test_acc
+assert gap < 0.10, f"Overfitting: train={train_acc:.3f}, test={test_acc:.3f}"
+
+# CV stability check (critical for small datasets)
+cv_scores = cross_val_score(model, X, y, cv=5, scoring='accuracy')
+assert cv_scores.std() < 0.05, f"High variance: std={cv_scores.std():.3f}"
+
+# XGBoost early stopping prevents overfitting
+model = xgb.XGBClassifier(
+    n_estimators=1000,
+    early_stopping_rounds=50,  # Stop if no improvement
+    eval_metric='auc'
+)
+```
+
+### Why This Matters for Titanic
+- Small dataset (891 samples) is prone to overfitting
+- Many features vs. few samples increases overfitting risk
+- Kaggle leaderboard score validates generalization
+
+---
+
 ## Status: NOT STARTED
