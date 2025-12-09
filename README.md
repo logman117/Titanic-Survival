@@ -180,4 +180,5 @@ model = xgb.XGBClassifier(
 
 ---
 
-## Status: NOT STARTED
+## Status: COMPLETE
+- 82 tests passing
