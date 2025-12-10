@@ -93,7 +93,7 @@ def calculate_auc(y_true: np.ndarray, y_proba: np.ndarray) -> float:
     fpr = np.concatenate([[0], fpr])
 
     # Calculate AUC using trapezoidal rule
-    auc = np.trapz(tpr, fpr)
+    auc = np.trapezoid(tpr, fpr)
 
     return auc
 

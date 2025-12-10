@@ -182,3 +182,5 @@ model = xgb.XGBClassifier(
 
 ## Status: COMPLETE
 - 82 tests passing
+- XGBoost updated to latest API (no deprecated parameters)
+- NumPy updated to use `np.trapezoid` instead of deprecated `np.trapz`

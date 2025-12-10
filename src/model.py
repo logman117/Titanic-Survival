@@ -111,8 +111,7 @@ class TitanicClassifier:
                 n_jobs=n_jobs,
                 tree_method=tree_method,
                 device=device,
-                eval_metric='logloss',
-                use_label_encoder=False
+                eval_metric='logloss'
             )
 
             # Store early stopping parameter
@@ -323,7 +322,7 @@ def create_ensemble(voting: str = 'soft') -> VotingClassifier:
 
     if XGB_AVAILABLE:
         estimators.append(
-            ('xgb', xgb.XGBClassifier(n_estimators=50, use_label_encoder=False, eval_metric='logloss'))
+            ('xgb', xgb.XGBClassifier(n_estimators=50, eval_metric='logloss'))
         )
 
     return VotingClassifier(estimators=estimators, voting=voting)
@@ -345,7 +344,7 @@ def create_stacking_ensemble() -> StackingClassifier:
 
     if XGB_AVAILABLE:
         estimators.append(
-            ('xgb', xgb.XGBClassifier(n_estimators=50, use_label_encoder=False, eval_metric='logloss'))
+            ('xgb', xgb.XGBClassifier(n_estimators=50, eval_metric='logloss'))
         )
 
     final_estimator = LogisticRegression(max_iter=1000)
