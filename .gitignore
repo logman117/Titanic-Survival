@@ -1,29 +1,49 @@
-# Python
+# Byte-compiled / optimized / DLL files
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
 *.egg-info/
+*.egg
+dist/
+build/
 
 # Virtual environments
 venv/
-.env
+env/
+.venv/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Generated outputs (reproducible by running main.py)
+results/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model artifacts (regenerable)
+models/
+*.pkl
+*.joblib
 
 # Data (download from Kaggle)
 data/
-
-# Generated outputs (regenerate with main.py)
-results/
-models/
-*.pkl
-
-# Testing/coverage
-.coverage
-htmlcov/
-.pytest_cache/
-
-# IDE
-.vscode/
-.idea/
 
 # Project notes
 prompt.md
