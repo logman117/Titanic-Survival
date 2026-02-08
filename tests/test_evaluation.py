@@ -323,3 +323,68 @@ class TestKaggleSubmission:
         })
 
         assert validate_submission(submission) == False
+
+
+class TestEdgeCases:
+    """Test edge cases in evaluation metrics."""
+
+    def test_precision_no_positive_predictions(self):
+        """Precision returns 0.0 when no positives predicted."""
+        from evaluation import calculate_precision
+
+        y_true = np.array([1, 1, 0, 0])
+        y_pred = np.array([0, 0, 0, 0])  # No positive predictions
+
+        assert calculate_precision(y_true, y_pred) == 0.0
+
+    def test_recall_no_actual_positives(self):
+        """Recall returns 0.0 when no actual positives."""
+        from evaluation import calculate_recall
+
+        y_true = np.array([0, 0, 0, 0])  # No actual positives
+        y_pred = np.array([1, 0, 1, 0])
+
+        assert calculate_recall(y_true, y_pred) == 0.0
+
+    def test_f1_zero_precision_recall(self):
+        """F1 returns 0.0 when both precision and recall are 0."""
+        from evaluation import calculate_f1
+
+        y_true = np.array([0, 0, 0, 0])
+        y_pred = np.array([0, 0, 0, 0])  # No positives at all
+
+        assert calculate_f1(y_true, y_pred) == 0.0
+
+    def test_confusion_matrix_normalize_pred(self):
+        """Confusion matrix normalized by predicted column sums."""
+        from evaluation import get_confusion_matrix
+
+        y_true = np.array([0, 0, 1, 1, 0, 1])
+        y_pred = np.array([0, 1, 1, 1, 0, 0])
+
+        cm = get_confusion_matrix(y_true, y_pred, normalize='pred')
+
+        # Columns should sum to 1
+        np.testing.assert_array_almost_equal(cm.sum(axis=0), [1.0, 1.0])
+
+    def test_confusion_matrix_normalize_all(self):
+        """Confusion matrix normalized by total count."""
+        from evaluation import get_confusion_matrix
+
+        y_true = np.array([0, 0, 1, 1, 0, 1])
+        y_pred = np.array([0, 1, 1, 1, 0, 0])
+
+        cm = get_confusion_matrix(y_true, y_pred, normalize='all')
+
+        # All cells should sum to 1
+        assert cm.sum() == pytest.approx(1.0)
+
+    def test_auc_single_class(self):
+        """AUC returns 0.5 when only one class present."""
+        from evaluation import calculate_auc
+
+        y_true = np.array([1, 1, 1, 1])  # Only one class
+        y_proba = np.array([0.3, 0.5, 0.7, 0.9])
+
+        auc = calculate_auc(y_true, y_proba)
+        assert auc == 0.5

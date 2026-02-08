@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Virtual environments
+venv/
+.env
+
+# Data (download from Kaggle)
+data/
+
+# Generated outputs (regenerate with main.py)
+results/
+models/
+*.pkl
+
+# Testing/coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Project notes
+prompt.md

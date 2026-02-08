@@ -312,3 +312,52 @@ class TestEnsemble:
 
         predictions = stacking.predict(X)
         assert len(predictions) == 100
+
+
+class TestModelEdgeCases:
+    """Test edge cases in model module."""
+
+    def test_invalid_model_type(self):
+        """Raises ValueError for unknown model type."""
+        from model import TitanicClassifier
+
+        with pytest.raises(ValueError, match="Unknown model type"):
+            TitanicClassifier(model_type='nonexistent_model')
+
+    def test_get_params(self):
+        """Returns correct param dict including model_type and kwargs."""
+        from model import TitanicClassifier
+
+        clf = TitanicClassifier(model_type='random_forest', n_estimators=200, max_depth=10)
+        params = clf.get_params()
+
+        assert params['model_type'] == 'random_forest'
+        assert params['n_estimators'] == 200
+        assert params['max_depth'] == 10
+
+    def test_set_params(self):
+        """Updates model params and recreates model."""
+        from model import TitanicClassifier
+
+        clf = TitanicClassifier(model_type='logistic', C=1.0)
+        clf.set_params(C=0.01)
+
+        params = clf.get_params()
+        assert params['C'] == 0.01
+        # Model should be recreated (not fitted)
+        assert clf.is_fitted is False
+
+    def test_logistic_feature_importance(self):
+        """Logistic regression returns absolute coefficient values."""
+        from model import TitanicClassifier
+
+        np.random.seed(42)
+        X = np.random.randn(100, 5)
+        y = (X[:, 0] > 0).astype(int)
+
+        clf = TitanicClassifier(model_type='logistic')
+        clf.fit(X, y)
+
+        importance = clf.get_feature_importance()
+        assert len(importance) == 5
+        assert (importance >= 0).all(), "Feature importance should be non-negative (abs values)"
